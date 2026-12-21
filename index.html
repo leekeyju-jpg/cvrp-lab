@@ -207,47 +207,14 @@ main{padding:8px 16px; width:100%;}
 .nn-launch{background:#ede9fa;color:#59418f;border-color:#c6b9e6;}.nn-launch[aria-expanded=true]{background:#ded4f7;color:#493276;border-color:#a798d0;}
 #nnOptions[hidden],#nnExplanation[hidden]{display:none;}
 .nn-candidate-list{font-size:11px;line-height:1.6;overflow-wrap:anywhere;}
-.aco-launch{background:#fff0d9;color:#865311;border-color:#dfbe83;}
-.aco-launch[aria-expanded=true]{background:#f8dfb4;color:#704307;border-color:#d4a655;}
-#acoOptions[hidden],#acoExplanation[hidden],#acoDashboard[hidden]{display:none;}
-#acoOptions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;}
-#acoOptions label{display:flex;align-items:center;gap:4px;}
-#acoOptions select{font-size:12px;padding:3px 5px;}
-.aco-dashboard{margin:6px 0 8px;padding:8px;border:1px solid #d5e0e3;background:#fff;border-radius:7px;}
-.aco-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px;font-size:11px;color:#526878;}
-.aco-stats strong{display:block;color:#243b4a;font-size:16px;white-space:nowrap;}
-.aco-chart{width:100%;height:115px;display:block;border:0;background:#fbfdfe;}
-.aco-chart-key{font-size:10px;color:#526878;display:flex;gap:10px;flex-wrap:wrap;}
-.aco-scale{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#526878;}
-.aco-scale i{width:65px;height:7px;background:linear-gradient(90deg,#fff,#8bbba2,#176a48);border-radius:3px;}
-.aco-probabilities{display:grid;gap:3px;font-size:11px;}
-.aco-probabilities div{display:grid;grid-template-columns:45px 1fr 42px;gap:6px;align-items:center;}
-.aco-probabilities i{display:block;height:6px;border-radius:4px;background:#8fb8a1;}
-.aco-probabilities .chosen i{background:#17724a;}
-.aco-probabilities .chosen{font-weight:700;color:#176a48;}
-#mapPanel #legend .aco-legend-label{position:absolute;inset:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-#mapPanel #legend.aco-legend > :not(.aco-legend-label){visibility:hidden;}
-.aco-pheromone{pointer-events:none;}
-.aco-sample{pointer-events:none;stroke-linecap:round;stroke-linejoin:round;}
-@media(prefers-reduced-motion:reduce){.aco-ant{display:none}}
-</style></head><body><header><div class="header-inner"><h1>차량경로문제 실습</h1><div class="problem-picker"><label for="problem">실습 문제</label><select id="problem"></select></div><p id="problemInfo"></p><button id="nnToggle" type="button" class="sweep-launch nn-launch" aria-expanded="false" aria-controls="sweepPanel">NN 실습</button><button id="sweepToggle" type="button" class="sweep-launch" aria-expanded="false" aria-controls="sweepPanel">Sweep 실습</button><button id="savingsToggle" type="button" class="sweep-launch savings-launch" aria-expanded="false" aria-controls="sweepPanel">Savings 실습</button><button id="acoToggle" type="button" class="sweep-launch aco-launch" aria-expanded="false" aria-controls="sweepPanel">ACO 실습</button></div></header><main><div class="summarybar"><section class="metrics" aria-label="현재 해 평가"><div class="metric"><div class="caption" id="assignedCaption">할당 완료</div><div class="big" id="assigned">0 / 21</div></div><div class="metric"><div class="caption">전체 경로 거리</div><div class="big" id="distance">0</div></div><div class="metric"><div class="caption">알려진 최적값</div><div class="big" id="knownOpt">375</div></div><div class="metric"><div class="caption">최적값 대비 초과율</div><div class="big" id="gap">—</div></div></section><div id="status" class="notice" role="status"></div></div><nav class="workspace-nav" aria-label="실습 영역 이동"><a href="#mapPanel">배송지 지도</a><a href="#assignmentPanel">배송지 할당</a></nav><div class="layout"><section id="mapPanel" class="panel map" tabindex="0" aria-label="배송지 지도 스크롤 영역"><div class="topline"><h2>배송지 지도</h2><span class="caption">X, Y 좌표 · 정수 거리</span></div><div id="legend" class="legend"></div><div id="vehicleMode" class="vehicle-mode" role="status"></div><svg id="map" viewBox="0 0 520 590" role="img" aria-label="배송지와 차량 경로 좌표 그래프"></svg><p class="help">검은 사각형은 물류센터(0번)입니다. 모든 차량은 센터에서 출발해 방문 순서대로 배송하고 돌아옵니다. 연한 점선은 마지막 배송지에서 센터로 복귀하는 구간이며 전체 거리에 포함됩니다. 배송지 ID는 1부터 n까지입니다. 차량 번호를 선택한 후 지도 배송지를 좌클릭하면 해당 차량의 맨 뒤로 추가됩니다. 차량 선택을 해제하면 지도에서 배송지를 선택할 수 있습니다. 우클릭으로도 차량에 할당·이동할 수 있습니다. 마우스를 배송지에 올리면 배송량을 확인할 수 있습니다. 차량 목록 왼쪽의 #번호는 방문 순번입니다.</p></section><section id="assignmentPanel" class="panel" tabindex="0" aria-label="배송지 할당 스크롤 영역"><div class="topline"><div class="assignment-heading"><h2>배송지 할당 및 방문 순서</h2><button id="helpToggle" class="help-toggle" aria-label="배송지 할당 방법" aria-expanded="false" aria-controls="assignmentHelp">?</button></div><div><button id="answer" aria-pressed="false">정답 확인</button> <button id="undo">실행 취소</button> <button id="reset">초기화</button></div></div><section id="sweepPanel" class="sweep-panel" aria-label="Sweep 알고리즘 실습" hidden><div class="sweep-head"><strong id="algorithmTitle">Sweep 알고리즘</strong><span id="sweepProgress"></span></div><div id="sweepOptions" class="sweep-options"><label>시작 <select id="sweepStartMode" aria-label="Sweep 시작 각도 방식"><option value="auto">자동 · 최대 간격</option><option value="manual">직접 입력</option></select></label><label><input id="sweepAngle" type="number" min="0" max="359.9" step="0.1" value="0" aria-label="Sweep 시작 각도" readonly>°</label><label>회전 <select id="sweepDirection"><option value="ccw">반시계 방향 ↺</option><option value="cw">시계 방향 ↻</option></select></label><button id="sweepRestart" type="button">처음부터</button></div><div id="savingsOptions" class="sweep-options" hidden><label>후보 표시 <select id="savingsTrace"><option value="key">핵심 단계</option><option value="all">전체 후보</option></select></label><button id="savingsRestart" type="button">처음부터</button></div><div id="nnOptions" class="sweep-options" hidden><button id="nnRestart" type="button">처음부터</button></div><div id="acoOptions" class="sweep-options" hidden>
-<label>개미 수 <select id="acoAnts"><option>8</option><option selected>16</option><option>32</option></select></label>
-<label>반복 <select id="acoIterations"><option>20</option><option selected>40</option><option>80</option></select></label>
-<label>α <select id="acoAlpha"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
-<label>β <select id="acoBeta"><option>0</option><option>1</option><option selected>3</option><option>5</option></select></label>
-<label>증발률 ρ <select id="acoRho"><option value="0.1">10%</option><option value="0.25" selected>25%</option><option value="0.5">50%</option></select></label>
-<label><input type="checkbox" id="acoLocal" checked> 2-opt</label>
-<label><input type="checkbox" id="acoTrails" checked> 페로몬</label>
-<label><input type="checkbox" id="acoBest" checked> 경로</label>
-<button id="acoRestart" type="button">새 탐색</button></div><div class="sweep-controls"><button id="sweepPrev" type="button">◀ 이전</button><button id="sweepPlay" class="sweep-play" type="button">▶ 재생</button><button id="sweepNext" type="button">다음 ▶</button><select id="sweepSpeed" aria-label="Sweep 재생 속도"><option value="1">1×</option><option value="0.5">0.5×</option><option value="2">2×</option><option value="4">4×</option></select></div><div class="sweep-progress-track"><span id="sweepProgressBar"></span></div><div id="sweepStage" class="sweep-stage" aria-live="polite"></div><div id="acoDashboard" class="aco-dashboard" hidden><div class="aco-stats"><div>반복<strong id="acoRound">0</strong></div><div>이번 반복 최선<strong id="acoRoundBest">—</strong></div><div>누적 최선<strong id="acoGlobalBest">—</strong></div></div><svg id="acoChart" class="aco-chart" viewBox="0 0 320 112" role="img" aria-label="ACO 반복별 경로 거리 변화"></svg><div class="aco-chart-key"><span style="color:#a36c24">● 반복 최선</span><span style="color:#13704a">● 누적 최선</span><span>┄ 알려진 최적값</span></div></div><div class="sweep-actions"><button id="sweepApply" type="button">완성 경로 적용</button><button id="sweepClose" type="button">내 경로로 돌아가기</button><details id="sweepExplanation"><summary>알고리즘 설명</summary><p>자동 시작은 배송지 사이의 원형 각도 간격 중 가장 큰 빈 구간의 중앙을 선택합니다. 직접 시작 각도를 지정할 수도 있습니다. Sweep은 극각 순서대로 배송지를 검토하고, 매 배송지마다 차량 1번부터 검사하여 용량을 충족하는 첫 차량에 배정합니다(First Fit). 이전 차량이 용량 때문에 건너뛰어졌더라도 다음 배송지는 다시 그 차량에 들어갈 수 있습니다. 이후 차량별 경로의 두 간선을 교체하는 2-opt를 반복하여 방문 순서를 개선합니다. 더 짧은 경로가 생길 때만 개선을 적용합니다. <a href="https://doi.org/10.1287/opre.22.2.340" target="_blank" rel="noopener">Gillett &amp; Miller (1974)</a></p></details><details id="nnExplanation" hidden><summary>알고리즘 설명</summary><p>차량은 물류센터(0)에서 출발합니다. 현재 위치에서 미할당 배송지까지의 거리를 비교하고 남은 용량에 들어가는 가장 가까운 배송지로 이동합니다. 정수 거리가 같으면 배송지 ID가 작은 곳을 선택합니다. 더 이상 적재할 배송지가 없으면 물류센터로 복귀하고 다음 차량을 출발시킵니다. 마지막으로 차량별 방문 순서를 2-opt로 개선합니다. 지도에는 가까운 후보를 최대 5개까지 표시하며, 선택된 배송지는 항상 포함합니다. 회색 점선은 다른 가능 후보, 주황색 점선은 용량 때문에 제외된 후보, 초록색 선은 선택된 이동입니다.</p></details><details id="acoExplanation" hidden><summary>알고리즘 설명</summary><p>개미 한 마리는 차량 전체의 경로를 하나씩 구성합니다. 적재 가능한 미할당 배송지 j를 선택할 확률은 τᵢⱼ^α × (1/dᵢⱼ)^β에 비례합니다. α는 페로몬, β는 가까운 거리의 중요도입니다. 같은 반복에서 모든 개미는 동일한 페로몬을 사용합니다. 각 반복이 끝나면 모든 링크의 페로몬을 (1−ρ)배로 감소시키고, 실행 가능한 해를 만든 개미가 방문한 링크에 Q/L만큼 보강합니다. 짧은 해일수록 더 많은 페로몬을 남깁니다. 2-opt를 선택하면 보강 전 차량별 방문 순서를 개선합니다. 초록 링크의 색과 굵기는 실제 페로몬의 농도에 따라 달라집니다. 초기 NN 기준해는 페로몬 보강에 참여하지 않으며 최종 결과가 기준해보다 나빠지지 않도록 비교용으로 보관합니다. 가독성을 위해 강한 링크를 우선 표시합니다. 최선 해는 탐색 전체에서 발견한 실행 가능한 해 중 가장 짧은 것입니다. <a href="https://www.scholarpedia.org/article/Ant_colony_optimization" target="_blank" rel="noopener">Dorigo의 Ant System 설명</a></p></details><details id="savingsExplanation" hidden><summary>알고리즘 설명</summary><p>배송지마다 독립 왕복 경로 0–i–0을 만든 후 S(i,j)=d(0,i)+d(0,j)−d(i,j)를 내림차순으로 검토합니다. 서로 다른 경로의 끝점이고 두 경로 적재량의 합이 차량 용량 이하이면 병합합니다. 전체 후보 모드는 모든 거절 사유를 보여줍니다. 완료 후 2-opt로 각 차량 내부 경로를 개선합니다. <a href="https://web.mit.edu/course/other/urban_or_book/www/book/chapter6/6.4.12.html" target="_blank" rel="noopener">Clarke–Wright 알고리즘 참고</a></p></details></div></section><p id="assignmentHelp" class="help assignment-help" hidden>배송지를 원하는 차량의 + 표시(두 방문 지점 사이)로 드래그하세요. 놓을 위치가 벌어지며 해당 순서에 삽입됩니다. 클릭 방식은 배송지 선택 후 원하는 + 위치를 누르면 됩니다. 미할당 배송지를 우클릭하면 차량 맨 뒤에 빠르게 추가할 수 있습니다.</p><div id="selection" class="notice" aria-live="polite"></div><div id="pool" class="pool"></div><div id="routes" class="routes"></div></section></div><details class="footer"><summary>벤치마크 출처 및 거리 계산 기준</summary><div class="footer-content">문제 출처: <a href="https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances" target="_blank" rel="noopener">CVRPLIB 벤치마크 목록</a> · <a id="dataSource" href="#" target="_blank" rel="noopener">원본 좌표 및 수요</a> · <a id="solutionSource" href="#" target="_blank" rel="noopener">공개 최적 경로</a><br>거리 계산은 벤치마크 EUC_2D 방식으로 각 이동 구간의 유클리드 거리를 가장 가까운 정수로 반올림한 후 합산합니다. 초과율은 모든 배송지 할당과 차량 용량 충족 시 계산합니다.</div></details></main><div id="mapTooltip" class="map-tooltip" role="tooltip" hidden></div><div id="customerMenu" class="context-menu" role="menu" aria-label="배송지 빠른 할당" hidden></div><script>
+</style></head><body><header><div class="header-inner"><h1>차량경로문제 실습</h1><div class="problem-picker"><label for="problem">실습 문제</label><select id="problem"></select></div><p id="problemInfo"></p><button id="nnToggle" type="button" class="sweep-launch nn-launch" aria-expanded="false" aria-controls="sweepPanel">NN 실습</button><button id="sweepToggle" type="button" class="sweep-launch" aria-expanded="false" aria-controls="sweepPanel">Sweep 실습</button><button id="savingsToggle" type="button" class="sweep-launch savings-launch" aria-expanded="false" aria-controls="sweepPanel">Savings 실습</button></div></header><main><div class="summarybar"><section class="metrics" aria-label="현재 해 평가"><div class="metric"><div class="caption" id="assignedCaption">할당 완료</div><div class="big" id="assigned">0 / 21</div></div><div class="metric"><div class="caption">전체 경로 거리</div><div class="big" id="distance">0</div></div><div class="metric"><div class="caption">알려진 최적값</div><div class="big" id="knownOpt">375</div></div><div class="metric"><div class="caption">최적값 대비 초과율</div><div class="big" id="gap">—</div></div></section><div id="status" class="notice" role="status"></div></div><nav class="workspace-nav" aria-label="실습 영역 이동"><a href="#mapPanel">배송지 지도</a><a href="#assignmentPanel">배송지 할당</a></nav><div class="layout"><section id="mapPanel" class="panel map" tabindex="0" aria-label="배송지 지도 스크롤 영역"><div class="topline"><h2>배송지 지도</h2><span class="caption">X, Y 좌표 · 정수 거리</span></div><div id="legend" class="legend"></div><div id="vehicleMode" class="vehicle-mode" role="status"></div><svg id="map" viewBox="0 0 520 590" role="img" aria-label="배송지와 차량 경로 좌표 그래프"></svg><p class="help">검은 사각형은 물류센터(0번)입니다. 모든 차량은 센터에서 출발해 방문 순서대로 배송하고 돌아옵니다. 연한 점선은 마지막 배송지에서 센터로 복귀하는 구간이며 전체 거리에 포함됩니다. 배송지 ID는 1부터 n까지입니다. 차량 번호를 선택한 후 지도 배송지를 좌클릭하면 해당 차량의 맨 뒤로 추가됩니다. 차량 선택을 해제하면 지도에서 배송지를 선택할 수 있습니다. 우클릭으로도 차량에 할당·이동할 수 있습니다. 마우스를 배송지에 올리면 배송량을 확인할 수 있습니다. 차량 목록 왼쪽의 #번호는 방문 순번입니다.</p></section><section id="assignmentPanel" class="panel" tabindex="0" aria-label="배송지 할당 스크롤 영역"><div class="topline"><div class="assignment-heading"><h2>배송지 할당 및 방문 순서</h2><button id="helpToggle" class="help-toggle" aria-label="배송지 할당 방법" aria-expanded="false" aria-controls="assignmentHelp">?</button></div><div><button id="answer" aria-pressed="false">정답 확인</button> <button id="undo">실행 취소</button> <button id="reset">초기화</button></div></div><section id="sweepPanel" class="sweep-panel" aria-label="Sweep 알고리즘 실습" hidden><div class="sweep-head"><strong id="algorithmTitle">Sweep 알고리즘</strong><span id="sweepProgress"></span></div><div id="sweepOptions" class="sweep-options"><label>시작 <select id="sweepStartMode" aria-label="Sweep 시작 각도 방식"><option value="auto">자동 · 최대 간격</option><option value="manual">직접 입력</option></select></label><label><input id="sweepAngle" type="number" min="0" max="359.9" step="0.1" value="0" aria-label="Sweep 시작 각도" readonly>°</label><label>회전 <select id="sweepDirection"><option value="ccw">반시계 방향 ↺</option><option value="cw">시계 방향 ↻</option></select></label><button id="sweepRestart" type="button">처음부터</button></div><div id="savingsOptions" class="sweep-options" hidden><label>후보 표시 <select id="savingsTrace"><option value="key">핵심 단계</option><option value="all">전체 후보</option></select></label><button id="savingsRestart" type="button">처음부터</button></div><div id="nnOptions" class="sweep-options" hidden><button id="nnRestart" type="button">처음부터</button></div><div class="sweep-controls"><button id="sweepPrev" type="button">◀ 이전</button><button id="sweepPlay" class="sweep-play" type="button">▶ 재생</button><button id="sweepNext" type="button">다음 ▶</button><select id="sweepSpeed" aria-label="Sweep 재생 속도"><option value="1">1×</option><option value="0.5">0.5×</option><option value="2">2×</option><option value="4">4×</option></select></div><div class="sweep-progress-track"><span id="sweepProgressBar"></span></div><div id="sweepStage" class="sweep-stage" aria-live="polite"></div><div class="sweep-actions"><button id="sweepApply" type="button">완성 경로 적용</button><button id="sweepClose" type="button">내 경로로 돌아가기</button><details id="sweepExplanation"><summary>알고리즘 설명</summary><p>자동 시작은 배송지 사이의 원형 각도 간격 중 가장 큰 빈 구간의 중앙을 선택합니다. 직접 시작 각도를 지정할 수도 있습니다. Sweep은 극각 순서대로 배송지를 검토하고, 매 배송지마다 차량 1번부터 검사하여 용량을 충족하는 첫 차량에 배정합니다(First Fit). 이전 차량이 용량 때문에 건너뛰어졌더라도 다음 배송지는 다시 그 차량에 들어갈 수 있습니다. 이후 차량별 경로의 두 간선을 교체하는 2-opt를 반복하여 방문 순서를 개선합니다. 더 짧은 경로가 생길 때만 개선을 적용합니다. <a href="https://doi.org/10.1287/opre.22.2.340" target="_blank" rel="noopener">Gillett &amp; Miller (1974)</a></p></details><details id="nnExplanation" hidden><summary>알고리즘 설명</summary><p>차량은 물류센터(0)에서 출발합니다. 현재 위치에서 미할당 배송지까지의 거리를 비교하고 남은 용량에 들어가는 가장 가까운 배송지로 이동합니다. 정수 거리가 같으면 배송지 ID가 작은 곳을 선택합니다. 더 이상 적재할 배송지가 없으면 물류센터로 복귀하고 다음 차량을 출발시킵니다. 마지막으로 차량별 방문 순서를 2-opt로 개선합니다. 지도에는 가까운 후보를 최대 5개까지 표시하며, 선택된 배송지는 항상 포함합니다. 회색 점선은 다른 가능 후보, 주황색 점선은 용량 때문에 제외된 후보, 초록색 선은 선택된 이동입니다.</p></details><details id="savingsExplanation" hidden><summary>알고리즘 설명</summary><p>배송지마다 독립 왕복 경로 0–i–0을 만든 후 S(i,j)=d(0,i)+d(0,j)−d(i,j)를 내림차순으로 검토합니다. 서로 다른 경로의 끝점이고 두 경로 적재량의 합이 차량 용량 이하이면 병합합니다. 전체 후보 모드는 모든 거절 사유를 보여줍니다. 완료 후 2-opt로 각 차량 내부 경로를 개선합니다. <a href="https://web.mit.edu/course/other/urban_or_book/www/book/chapter6/6.4.12.html" target="_blank" rel="noopener">Clarke–Wright 알고리즘 참고</a></p></details></div></section><p id="assignmentHelp" class="help assignment-help" hidden>배송지를 원하는 차량의 + 표시(두 방문 지점 사이)로 드래그하세요. 놓을 위치가 벌어지며 해당 순서에 삽입됩니다. 클릭 방식은 배송지 선택 후 원하는 + 위치를 누르면 됩니다. 미할당 배송지를 우클릭하면 차량 맨 뒤에 빠르게 추가할 수 있습니다.</p><div id="selection" class="notice" aria-live="polite"></div><div id="pool" class="pool"></div><div id="routes" class="routes"></div></section></div><details class="footer"><summary>벤치마크 출처 및 거리 계산 기준</summary><div class="footer-content">문제 출처: <a href="https://galgos.inf.puc-rio.br/cvrplib/index.php/en/cvrp/instances" target="_blank" rel="noopener">CVRPLIB 벤치마크 목록</a> · <a id="dataSource" href="#" target="_blank" rel="noopener">원본 좌표 및 수요</a> · <a id="solutionSource" href="#" target="_blank" rel="noopener">공개 최적 경로</a><br>거리 계산은 벤치마크 EUC_2D 방식으로 각 이동 구간의 유클리드 거리를 가장 가까운 정수로 반올림한 후 합산합니다. 초과율은 모든 배송지 할당과 차량 용량 충족 시 계산합니다.</div></details></main><div id="mapTooltip" class="map-tooltip" role="tooltip" hidden></div><div id="customerMenu" class="context-menu" role="menu" aria-label="배송지 빠른 할당" hidden></div><script>
 'use strict';
 const instances=[{"name":"P-n19-k2","cap":160,"opt":212,"data":[[0,30,40,0],[1,37,52,19],[2,49,43,30],[3,52,64,16],[4,31,62,23],[5,52,33,11],[6,42,41,31],[7,52,41,15],[8,57,58,28],[9,62,42,14],[10,42,57,8],[11,27,68,7],[12,43,67,14],[13,58,27,19],[14,37,69,11],[15,61,33,26],[16,62,63,17],[17,63,69,6],[18,45,35,15]],"routes":[[4,11,14,12,3,17,16,8,6],[18,5,13,15,9,7,2,10,1]]},{"name":"E-n22-k4","cap":6000,"opt":375,"data":[[0,145,215,0],[1,151,264,1100],[2,159,261,700],[3,130,254,800],[4,128,252,1400],[5,163,247,2100],[6,146,246,400],[7,161,242,800],[8,142,239,100],[9,163,236,500],[10,148,232,600],[11,128,231,1200],[12,156,217,1300],[13,129,214,1300],[14,146,208,300],[15,164,208,900],[16,141,206,2100],[17,147,193,1000],[18,164,193,900],[19,129,189,2500],[20,155,185,1800],[21,139,182,700]],"routes":[[9,7,5,2,1,6],[13,11,4,3,8,10],[16,19,21,14],[17,20,18,15,12]]},{"name":"E-n23-k3","cap":4500,"opt":569,"data":[[0,266,235,0],[1,295,272,125],[2,301,258,84],[3,309,260,60],[4,217,274,500],[5,218,278,300],[6,282,267,175],[7,242,249,350],[8,230,262,150],[9,249,268,1100],[10,256,267,4100],[11,265,257,225],[12,267,242,300],[13,259,265,250],[14,315,233,500],[15,329,252,150],[16,318,252,100],[17,329,224,250],[18,267,213,120],[19,275,192,600],[20,303,201,500],[21,208,217,175],[22,326,181,75]],"routes":[[21,4,5,8,9,7],[18,19,20,22,17,14,15,16,3,2,1,6,11,12],[13,10]]},{"name":"A-n32-k5","cap":100,"opt":784,"data":[[0,82,76,0],[1,96,44,19],[2,50,5,21],[3,49,8,6],[4,13,7,19],[5,29,89,7],[6,58,30,12],[7,84,39,16],[8,14,24,6],[9,2,39,16],[10,3,82,8],[11,5,10,14],[12,98,52,21],[13,84,25,16],[14,61,59,3],[15,1,65,22],[16,88,51,18],[17,91,2,19],[18,19,32,1],[19,93,3,24],[20,50,93,8],[21,98,14,12],[22,5,42,4],[23,42,9,8],[24,61,62,24],[25,9,97,24],[26,80,55,2],[27,57,69,20],[28,23,15,15],[29,20,70,2],[30,85,60,14],[31,98,5,9]],"routes":[[21,31,19,17,13,7,26],[12,1,16,30],[27,24],[29,18,8,9,22,15,10,25,5,20],[14,28,11,4,23,3,2,6]]},{"name":"E-n33-k4","cap":8000,"opt":835,"data":[[0,292,495,0],[1,298,427,700],[2,309,445,400],[3,307,464,400],[4,336,475,1200],[5,320,439,40],[6,321,437,80],[7,322,437,2000],[8,323,433,900],[9,324,433,600],[10,323,429,750],[11,314,435,1500],[12,311,442,150],[13,304,427,250],[14,293,421,1600],[15,296,418,450],[16,261,384,700],[17,297,410,550],[18,315,407,650],[19,314,406,200],[20,321,391,400],[21,321,398,300],[22,314,394,1300],[23,313,378,700],[24,304,382,750],[25,295,402,1400],[26,283,406,4000],[27,279,399,600],[28,271,401,1000],[29,264,414,500],[30,277,439,2500],[31,290,434,1700],[32,319,433,1100]],"routes":[[1,15,26,27,16,28,29],[30,14,31],[3,5,6,10,18,19,22,21,20,23,24,25,17,13],[2,12,11,32,8,9,7,4]]},{"name":"B-n44-k7","cap":100,"opt":909,"data":[[0,35,31,0],[1,77,13,26],[2,95,51,11],[3,91,15,22],[4,65,93,18],[5,51,17,10],[6,41,57,9],[7,39,39,12],[8,70,102,10],[9,74,94,12],[10,81,97,19],[11,77,95,5],[12,84,14,18],[13,48,60,7],[14,98,54,14],[15,92,18,14],[16,42,42,20],[17,52,18,7],[18,44,42,4],[19,48,44,11],[20,80,22,3],[21,42,58,22],[22,73,105,15],[23,81,101,69],[24,102,58,26],[25,82,18,20],[26,96,58,12],[27,98,18,22],[28,84,16,9],[29,44,44,23],[30,73,103,7],[31,96,16,17],[32,46,48,3],[33,92,16,18],[34,44,64,18],[35,98,22,9],[36,96,52,4],[37,46,64,20],[38,77,103,24],[39,104,54,3],[40,58,20,4],[41,46,64,4],[42,73,103,23],[43,94,16,17]],"routes":[[32,38,22,42,30,8,4],[18,11,23,10],[29,16,7],[5,17,2,36,14,39,24,26,9],[20,33,43,31,27,35,15],[40,1,12,3,28,25],[6,21,34,41,37,13,19]]},{"name":"P-n45-k5","cap":150,"opt":510,"data":[[0,30,40,0],[1,37,52,7],[2,49,49,30],[3,52,64,16],[4,20,26,9],[5,40,30,21],[6,21,47,15],[7,17,63,19],[8,31,62,23],[9,52,33,11],[10,51,21,5],[11,42,41,19],[12,31,32,29],[13,5,25,23],[14,12,42,21],[15,36,16,10],[16,52,41,15],[17,27,23,3],[18,17,33,41],[19,13,13,9],[20,57,58,28],[21,62,42,8],[22,42,57,8],[23,16,57,16],[24,8,52,10],[25,7,38,28],[26,27,68,7],[27,30,48,15],[28,43,67,14],[29,58,48,6],[30,58,27,19],[31,37,69,11],[32,38,46,12],[33,46,10,23],[34,61,33,26],[35,62,63,17],[36,63,69,6],[37,32,22,9],[38,45,35,15],[39,59,15,14],[40,5,6,7],[41,10,17,27],[42,21,10,13],[43,5,64,11],[44,30,15,16]],"routes":[[32,1,22,20,35,36,3,28,31,26,8],[11,16,2,29,21,34,30,9,38],[18,13,41,40,19,42,44,17,4],[5,10,39,33,15,37,12],[6,14,25,24,43,7,23,27]]},{"name":"A-n46-k7","cap":100,"opt":914,"data":[[0,75,55,0],[1,7,75,12],[2,77,1,26],[3,51,25,1],[4,81,25,20],[5,59,37,2],[6,93,45,13],[7,43,21,20],[8,35,53,7],[9,77,63,10],[10,37,13,15],[11,37,51,7],[12,27,31,24],[13,95,31,10],[14,87,43,12],[15,23,65,23],[16,9,51,13],[17,73,81,19],[18,3,1,9],[19,41,61,12],[20,29,81,6],[21,51,95,9],[22,49,25,22],[23,81,53,18],[24,7,51,19],[25,21,5,20],[26,91,35,24],[27,17,81,10],[28,61,69,4],[29,27,97,20],[30,83,23,15],[31,21,93,13],[32,59,31,12],[33,27,53,3],[34,9,91,7],[35,11,27,18],[36,59,41,3],[37,67,1,23],[38,77,39,1],[39,47,29,17],[40,3,89,13],[41,33,87,6],[42,17,45,22],[43,91,41,20],[44,23,3,21],[45,97,61,2]],"routes":[[23],[13,4,30,2,37,38],[19,15,24,16,42,33,8],[21,29,31,34,40,1,27,20,41,28],[9,17,45,6,43,26,14],[5,32,22,10,7,39,36],[11,12,35,18,25,44,3]]},{"name":"A-n48-k7","cap":100,"opt":1073,"data":[[0,47,5,0],[1,1,19,20],[2,97,35,14],[3,23,79,5],[4,77,87,11],[5,3,9,22],[6,5,27,25],[7,41,53,2],[8,51,87,18],[9,67,73,10],[10,89,45,26],[11,71,99,14],[12,11,1,22],[13,85,85,9],[14,57,11,11],[15,57,85,18],[16,71,33,24],[17,61,13,15],[18,39,15,23],[19,13,59,16],[20,43,99,14],[21,87,73,8],[22,11,37,5],[23,21,11,12],[24,77,81,8],[25,3,63,16],[26,47,95,12],[27,53,75,15],[28,73,55,9],[29,81,71,2],[30,89,75,10],[31,11,9,2],[32,27,37,3],[33,95,59,20],[34,63,63,3],[35,37,21,13],[36,33,47,25],[37,23,63,23],[38,13,55,8],[39,47,93,16],[40,45,43,9],[41,83,7,14],[42,69,91,4],[43,13,11,13],[44,37,15,7],[45,53,59,16],[46,97,83,18],[47,75,31,16]],"routes":[[34,9,24,4,11,42,15,27,45],[32,36,38,19,25,22,6],[40,7,8,39,26,20,3,37],[41,2,10,47,17,14],[44,35,18],[28,29,21,30,13,46,33,16],[23,43,31,1,5,12]]},{"name":"B-n50-k7","cap":100,"opt":741,"data":[[0,49,53,0],[1,59,1,21],[2,17,83,8],[3,85,57,11],[4,47,21,7],[5,1,21,21],[6,25,69,5],[7,75,63,13],[8,3,7,10],[9,56,26,9],[10,86,58,20],[11,8,8,7],[12,59,27,12],[13,64,2,23],[14,86,64,2],[15,28,72,4],[16,88,58,14],[17,18,90,12],[18,82,64,3],[19,22,92,5],[20,6,10,13],[21,10,24,5],[22,59,29,12],[23,52,24,2],[24,94,62,3],[25,76,68,18],[26,66,2,24],[27,90,58,4],[28,20,84,63],[29,50,22,19],[30,76,64,2],[31,63,33,9],[32,20,84,4],[33,59,31,9],[34,32,74,23],[35,48,24,6],[36,2,30,3],[37,10,8,12],[38,57,27,7],[39,68,6,17],[40,28,74,22],[41,63,35,26],[42,86,58,14],[43,90,62,9],[44,22,90,2],[45,6,28,16],[46,62,8,24],[47,59,35,4],[48,18,88,19],[49,30,76,11]],"routes":[[47,31,41,7],[37,11,20,8,5,36,45,21],[35,4,29,46,9,38,22,33],[34,49,44,19,17,48,2,6],[32,28,40,15],[30,25,18,14,43,24,27,16,42,10,3],[23,1,13,26,39,12]]}];
 let data,points,customers,cap,opt,optimalRoutes,vehicleCount,groups,selected=null,dragged=null,history=[],studentGroups=null,currentName=null,activeVehicle=null;
 let sweep=null; let sweepTimer=null;
 function editingLocked(){return !!studentGroups||!!sweep;}
 function nnMode(){return sweep?.algorithm==='nn';}
-function acoMode(){return sweep?.algorithm==='aco';}
-function algorithmName(){return acoMode()?'ACO':nnMode()?'NN':savingsMode()?'Savings':'Sweep';}
+function algorithmName(){return nnMode()?'NN':savingsMode()?'Savings':'Sweep';}
 function savingsMode(){return sweep?.algorithm==='savings';}
 function algorithmFrame(){return sweep?.frames[sweep.index];}
 function provisionalSavings(){return savingsMode()&&!!algorithmFrame()?.provisional;}
@@ -304,7 +271,6 @@ function renderVehicleSelector(){
  const legend=$('legend');
  legend.innerHTML='<span><i class="dot" style="background:#142e40"></i>물류센터</span><span><i class="dot" style="background:#a0aeb8"></i>미할당</span>';
  const provisional=provisionalSavings();
- legend.classList.toggle('aco-legend',acoMode());
  legend.classList.toggle('provisional-legend',provisional);
  for(let vehicle=1;vehicle<=vehicleCount;vehicle++){
   if(!provisional){legend.append(vehicleButton(vehicle));continue;}
@@ -315,7 +281,6 @@ function renderVehicleSelector(){
   const key=document.createElement('span');key.className='savings-legend-label';
   key.textContent='물류센터 · 색상별 임시 경로 '+groups.slice(1).filter(r=>r.length).length+'개';legend.append(key);
  }
- if(acoMode()){const key=document.createElement('span');key.className='aco-legend-label';key.innerHTML='<span class="aco-scale">약함 <i></i> 강함</span><span style="color:#a36c24">● 개미 탐색</span><span>차량별 색상 · 누적 최선 경로</span>';legend.append(key);}
  const mode=$('vehicleMode');mode.replaceChildren();
  mode.classList.toggle('active',activeVehicle!==null&&!editingLocked());
  mode.hidden=false;mode.classList.toggle('sweep-map-status',!!sweep);
@@ -501,18 +466,17 @@ function showMapTooltip(id,node){
 window.addEventListener('resize',hideMapTooltip);
 window.addEventListener('scroll',hideMapTooltip,true);
 
-function renderMap(){hideMapTooltip();const svg=$('map');svg.replaceChildren();const ns='http://www.w3.org/2000/svg';function el(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;svg.append(e);return e;}const xs=data.map(p=>p[1]),ys=data.map(p=>p[2]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);const scale=Math.min(436/Math.max(1,maxX-minX),500/Math.max(1,maxY-minY));const X=x=>260+(x-(minX+maxX)/2)*scale,Y=y=>295-((y-(minY+maxY)/2)*scale);const rawStep=Math.max(maxX-minX,maxY-minY)/7;const power=10**Math.floor(Math.log10(Math.max(rawStep,1)));const step=[1,2,5,10].map(n=>n*power).find(n=>n>=rawStep);for(let x=Math.ceil(minX/step)*step;x<=maxX;x+=step){el('line',{x1:X(x),x2:X(x),y1:35,y2:555,stroke:'#dce5eb','stroke-width':1});el('text',{x:X(x),y:575,'font-size':11,'text-anchor':'middle',fill:'#667e8d'},x);}for(let y=Math.ceil(minY/step)*step;y<=maxY;y+=step){el('line',{x1:35,x2:485,y1:Y(y),y2:Y(y),stroke:'#dce5eb','stroke-width':1});el('text',{x:26,y:Y(y)+4,'font-size':11,'text-anchor':'end',fill:'#667e8d'},y);}if(acoMode())drawACOTrails(svg,X,Y,el);
- if(!acoMode()||$('acoBest').checked)groups.slice(1).forEach((route,i)=>{
+function renderMap(){hideMapTooltip();const svg=$('map');svg.replaceChildren();const ns='http://www.w3.org/2000/svg';function el(tag,attrs,text){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;svg.append(e);return e;}const xs=data.map(p=>p[1]),ys=data.map(p=>p[2]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);const scale=Math.min(436/Math.max(1,maxX-minX),500/Math.max(1,maxY-minY));const X=x=>260+(x-(minX+maxX)/2)*scale,Y=y=>295-((y-(minY+maxY)/2)*scale);const rawStep=Math.max(maxX-minX,maxY-minY)/7;const power=10**Math.floor(Math.log10(Math.max(rawStep,1)));const step=[1,2,5,10].map(n=>n*power).find(n=>n>=rawStep);for(let x=Math.ceil(minX/step)*step;x<=maxX;x+=step){el('line',{x1:X(x),x2:X(x),y1:35,y2:555,stroke:'#dce5eb','stroke-width':1});el('text',{x:X(x),y:575,'font-size':11,'text-anchor':'middle',fill:'#667e8d'},x);}for(let y=Math.ceil(minY/step)*step;y<=maxY;y+=step){el('line',{x1:35,x2:485,y1:Y(y),y2:Y(y),stroke:'#dce5eb','stroke-width':1});el('text',{x:26,y:Y(y)+4,'font-size':11,'text-anchor':'end',fill:'#667e8d'},y);}groups.slice(1).forEach((route,i)=>{
  if(!route.length)return;
  const last=points[route[route.length-1]],center=points[0];
  const dx=X(center.x)-X(last.x),dy=Y(center.y)-Y(last.y),norm=Math.hypot(dx,dy)||1;
  const coincident=route.length===1,ox=coincident?-dy/norm*4:0,oy=coincident?dx/norm*4:0;
  el('line',{class:'return-edge',x1:X(last.x)+ox,y1:Y(last.y)+oy,x2:X(center.x)+ox,y2:Y(center.y)+oy,stroke:routeColor(i+1),'stroke-width':2,'stroke-dasharray':'6 5','stroke-linecap':'round',opacity:.38});
 });
-if(!acoMode()||$('acoBest').checked)groups.slice(1).forEach((route,i)=>{
+groups.slice(1).forEach((route,i)=>{
  if(!route.length)return;
- el('polyline',{class:'outbound-route',points:[0,...route].map(id=>X(points[id].x)+','+Y(points[id].y)).join(' '),fill:'none',stroke:routeColor(i+1),'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round',opacity:acoMode()?.65:.85});
-});if(acoMode())drawACOSample(svg,X,Y,el);drawSweepRay(svg,X,Y,el);const depot=points[0];el('rect',{x:X(depot.x)-9,y:Y(depot.y)-9,width:18,height:18,rx:3,fill:'#142e40'});el('text',{x:X(depot.x),y:Y(depot.y)+4,fill:'white','text-anchor':'middle','font-size':10,'font-weight':700},'0');customers.forEach(id=>{const p=points[id],g=groupOf(id),x=X(p.x),y=Y(p.y),c=g?routeColor(g):'#a0aeb8';const node=el('g',{class:'node',tabindex:0,role:'button','aria-label':id+'번 배송지, 수요 '+p.demand+(g?', '+routeName(g):', 미할당'),'aria-pressed':String(selected===id)});const circle=document.createElementNS(ns,'circle');Object.entries({cx:x,cy:y,r:customers.length>35?8:10,fill:c,stroke:selected===id?'#142e40':'white','stroke-width':selected===id?3:1.5,class:'halo'}).forEach(([k,v])=>circle.setAttribute(k,v));node.append(circle);const text=document.createElementNS(ns,'text');Object.entries({x,y:y+4,'text-anchor':'middle','font-size':customers.length>35?8:10,'font-weight':700,fill:g&&!provisionalSavings()||g&&groups[g].length>1?'white':'#263c49','pointer-events':'none'}).forEach(([k,v])=>text.setAttribute(k,v));text.textContent=id;node.append(text);node.addEventListener('pointerenter',()=>showMapTooltip(id,node));
+ el('polyline',{class:'outbound-route',points:[0,...route].map(id=>X(points[id].x)+','+Y(points[id].y)).join(' '),fill:'none',stroke:routeColor(i+1),'stroke-width':3,'stroke-linejoin':'round','stroke-linecap':'round',opacity:.85});
+});drawSweepRay(svg,X,Y,el);const depot=points[0];el('rect',{x:X(depot.x)-9,y:Y(depot.y)-9,width:18,height:18,rx:3,fill:'#142e40'});el('text',{x:X(depot.x),y:Y(depot.y)+4,fill:'white','text-anchor':'middle','font-size':10,'font-weight':700},'0');customers.forEach(id=>{const p=points[id],g=groupOf(id),x=X(p.x),y=Y(p.y),c=g?routeColor(g):'#a0aeb8';const node=el('g',{class:'node',tabindex:0,role:'button','aria-label':id+'번 배송지, 수요 '+p.demand+(g?', '+routeName(g):', 미할당'),'aria-pressed':String(selected===id)});const circle=document.createElementNS(ns,'circle');Object.entries({cx:x,cy:y,r:customers.length>35?8:10,fill:c,stroke:selected===id?'#142e40':'white','stroke-width':selected===id?3:1.5,class:'halo'}).forEach(([k,v])=>circle.setAttribute(k,v));node.append(circle);const text=document.createElementNS(ns,'text');Object.entries({x,y:y+4,'text-anchor':'middle','font-size':customers.length>35?8:10,'font-weight':700,fill:g&&!provisionalSavings()||g&&groups[g].length>1?'white':'#263c49','pointer-events':'none'}).forEach(([k,v])=>text.setAttribute(k,v));text.textContent=id;node.append(text);node.addEventListener('pointerenter',()=>showMapTooltip(id,node));
  node.addEventListener('pointerleave',hideMapTooltip);
  node.addEventListener('focus',()=>showMapTooltip(id,node));
  node.addEventListener('blur',hideMapTooltip);
@@ -640,160 +604,6 @@ function makeSweepFrames(start,clockwise,gap=null){
 
 /* Parallel Clarke–Wright savings: start with one depot round trip per customer,
    then consider all unordered customer pairs in descending savings order. */
-function makeACOFrames(settings,random=Math.random){
- const {ants,iterations,alpha,beta,rho,local}=settings;
- const ids=[0,...customers],size=ids.length;
- const edges=[],matrix=Array.from({length:size},()=>Array(size).fill(0));
- for(let i=0;i<size;i++)for(let j=i+1;j<size;j++){
-  matrix[i][j]=matrix[j][i]=edges.length;
-  edges.push({a:ids[i],b:ids[j],distance:distance(ids[i],ids[j])});
- }
- const index=new Map(ids.map((id,i)=>[id,i]));
- const edge=(a,b)=>matrix[index.get(a)][index.get(b)];
- let tau=new Float64Array(edges.length).fill(.25);
- const seed=freshGroups();
- for(let vehicle=1;vehicle<=vehicleCount&&seed[0].length;vehicle++){
-  let from=0,remaining=cap;
-  while(seed[0].length){
-   const next=seed[0].filter(id=>points[id].demand<=remaining).sort((a,b)=>distance(from,a)-distance(from,b)||a-b)[0];
-   if(next===undefined)break;
-   seed[0]=seed[0].filter(id=>id!==next);seed[vehicle].push(next);remaining-=points[next].demand;from=next;
-  }
- }
- const cost=g=>g.slice(1).reduce((sum,r)=>sum+length(r),0);
- const improve=g=>{if(!local)return;for(let v=1;v<g.length;v++){let candidate;while((candidate=twoOptImprovement(g[v]))!==null)g[v]=candidate.route;}};
- // The comparison seed is NN only; it does not deposit pheromone.
- let best=seed[0].length?null:cloneGroups(seed),bestCost=best?cost(best):Infinity;
- const q=Math.max(1,best?bestCost:customers.length*20)/ants;
- const frames=[],history=[];
- function visibleTrails(){
-  return edges.map((e,i)=>({...e,tau:tau[i]})).sort((a,b)=>b.tau-a.tau||a.distance-b.distance||a.a-b.a||a.b-b.b).slice(0,Math.min(edges.length,Math.max(90,customers.length*4))).reverse();
- }
- function snapshot(){return {trails:visibleTrails(),history:history.slice(),bestCost:Number.isFinite(bestCost)?bestCost:null,settings};}
- function push(kind,description,extra={}){
-  frames.push({kind,description,ray:null,candidate:null,vehicle:null,groups:best?cloneGroups(best):freshGroups(),aco:{...snapshot(),...extra}});
- }
- function construct(trace=false){
-  const g=freshGroups(),steps=[];
-  for(let v=1;v<=vehicleCount&&g[0].length;v++){
-   let from=0,remaining=cap;
-   while(g[0].length){
-    const choices=g[0].filter(id=>points[id].demand<=remaining).map(id=>{
-     const d=Math.max(1,distance(from,id)),pheromone=tau[edge(from,id)];
-     return {id,d,pheromone,weight:Math.pow(pheromone,alpha)*Math.pow(1/d,beta)};
-    });
-    if(!choices.length)break;
-    const sum=choices.reduce((n,c)=>n+c.weight,0);
-    let roll=random()*sum,chosen=choices.at(-1);
-    for(const candidate of choices){roll-=candidate.weight;if(roll<=0){chosen=candidate;break;}}
-    if(trace&&steps.length<6){
-     const ranked=choices.map(c=>({...c,probability:c.weight/sum})).sort((a,b)=>b.probability-a.probability||a.id-b.id);
-     const top=ranked.slice(0,4);
-     if(!top.some(c=>c.id===chosen.id))top[top.length-1]=ranked.find(c=>c.id===chosen.id);
-     steps.push({from,to:chosen.id,vehicle:v,remaining,choices:top,probability:chosen.weight/sum,sample:cloneGroups(g)});
-    }
-    g[0]=g[0].filter(id=>id!==chosen.id);g[v].push(chosen.id);remaining-=points[chosen.id].demand;from=chosen.id;
-   }
-  }
-  const feasible=!g[0].length;
-  if(feasible)improve(g);
-  return {groups:g,cost:cost(g),feasible,steps};
- }
- push('aco-start','모든 링크의 초기 페로몬 τ = 0.25. '+(best?'비교용 NN 기준해 '+fmt(bestCost)+'를 표시합니다.':'아직 실행 가능한 해가 없습니다.')+' 탐색을 시작합니다.',{round:0,roundBest:null,feasible:0});
- for(let round=1;round<=iterations;round++){
-  const colony=Array.from({length:ants},(_,i)=>construct(round===1&&i===0));
-  if(round===1)for(const step of colony[0].steps){
-   push('aco-move','첫 번째 개미 · 차량 '+step.vehicle+' · '+step.from+'번에서 '+step.to+'번 선택 (확률 '+(step.probability*100).toFixed(1)+'%).',{round,roundBest:null,move:step,sample:step.sample,feasible:null});
-  }
-  const valid=colony.filter(a=>a.feasible).sort((a,b)=>a.cost-b.cost);
-  const roundBest=valid[0]||null;
-  const improved=!!roundBest&&roundBest.cost<bestCost;
-  if(improved){best=cloneGroups(roundBest.groups);bestCost=roundBest.cost;}
-  history.push({round,roundBest:roundBest?.cost??null,best:Number.isFinite(bestCost)?bestCost:null});
-  const info={round,roundBest:roundBest?.cost??null,feasible:valid.length,sample:roundBest?.groups??colony[0].groups};
-  push('aco-sample',ants+'마리 중 '+valid.length+'마리가 모든 배송지를 배정했습니다. '+(roundBest?'이번 반복 최선 거리 '+fmt(roundBest.cost)+'.':'실행 가능한 경로 없음.')+(improved?' 누적 최선 갱신!':''),info);
-  for(let i=0;i<tau.length;i++)tau[i]=Math.max(1e-8,tau[i]*(1-rho));
-  push('aco-evaporate','모든 링크의 페로몬을 '+Math.round(rho*100)+'% 증발시킵니다. τ ← (1−ρ)τ.',{...info,sample:null});
-  for(const ant of valid){
-   const deposit=q/Math.max(1,ant.cost);
-   for(const route of ant.groups.slice(1)){
-    if(!route.length)continue;
-    const path=[0,...route,0];
-    for(let i=1;i<path.length;i++)tau[edge(path[i-1],path[i])]+=deposit;
-   }
-  }
-  push('aco-deposit',valid.length+'개의 실행 가능한 해가 사용한 링크에 Q/L을 보강합니다. 짧은 경로일수록 보강량이 큽니다.',{...info,sample:null});
- }
- push('finish',best?'ACO 탐색 완료! 누적 최선 거리 '+fmt(bestCost)+' · 최적값 대비 '+((bestCost-opt)/opt*100).toFixed(1)+'%.':'ACO 탐색 종료 · 실행 가능한 해를 찾지 못했습니다.',{round:iterations,roundBest:history.at(-1)?.roundBest??null,feasible:null});
- return frames;
-}
-function drawACOTrails(svg,X,Y,el){
- if(!$('acoTrails').checked)return;
- const a=algorithmFrame().aco;
- for(const e of a.trails){
-  const density=1-Math.exp(-e.tau);
-  el('line',{class:'aco-pheromone',x1:X(points[e.a].x),y1:Y(points[e.a].y),x2:X(points[e.b].x),y2:Y(points[e.b].y),stroke:'#176a48','stroke-width':.45+4.4*density,opacity:.015+.78*density,'data-tau':e.tau.toFixed(5)});
- }
-}
-function drawACOSample(svg,X,Y,el){
- const a=algorithmFrame().aco;if(!a)return;
- if(a.sample){
-  for(const route of a.sample.slice(1)){
-   if(!route.length)continue;
-   const path=[0,...route,...(a.move?[]:[0])],coords=path.map(id=>X(points[id].x)+','+Y(points[id].y));
-   el('polyline',{class:'aco-sample',points:coords.join(' '),fill:'none',stroke:'#d58b16','stroke-width':2.6,'stroke-dasharray':'5 4',opacity:.86});
-  }
- }
- if(!a.move)return;
- const {from,to,choices}=a.move;
- for(const c of choices){
-  if(c.id===to)continue;
-  el('line',{class:'aco-sample',x1:X(points[from].x),y1:Y(points[from].y),x2:X(points[c.id].x),y2:Y(points[c.id].y),stroke:'#d58b16','stroke-width':1.5,'stroke-dasharray':'3 5',opacity:.25+.6*c.probability});
- }
- const x1=X(points[from].x),y1=Y(points[from].y),x2=X(points[to].x),y2=Y(points[to].y);
- el('line',{class:'aco-sample',x1,y1,x2,y2,stroke:'#d58b16','stroke-width':4,opacity:.95});
- const ant=el('circle',{class:'aco-ant',cx:0,cy:0,r:4.5,fill:'#a36c24',stroke:'white','stroke-width':1.8,'pointer-events':'none'});
- const animation=document.createElementNS('http://www.w3.org/2000/svg','animateMotion');
- animation.setAttribute('path','M '+x1+' '+y1+' L '+x2+' '+y2);animation.setAttribute('dur',Math.min(.7,.75/Number($('sweepSpeed').value))+'s');animation.setAttribute('fill','freeze');ant.append(animation);
-}
-function renderACOStats(frame,stage){
- const a=frame.aco;
- $('acoRound').textContent=a.round+' / '+a.settings.iterations;
- $('acoRoundBest').textContent=a.roundBest===null?'—':fmt(a.roundBest);
- $('acoGlobalBest').textContent=a.bestCost===null?'—':fmt(a.bestCost);
- if(a.move){
-  const box=document.createElement('div');box.className='aco-probabilities';
-  for(const c of a.move.choices){
-   const row=document.createElement('div');row.className=c.id===a.move.to?'chosen':'';
-   const id=document.createElement('span');id.textContent=c.id+'번';
-   const bar=document.createElement('i');bar.style.width=(c.probability*100)+'%';
-   const p=document.createElement('span');p.textContent=(c.probability*100).toFixed(1)+'%';
-   row.append(id,bar,p);box.append(row);
-  }
-  stage.append(box);
- }
- const svg=$('acoChart');svg.replaceChildren();
- const ns='http://www.w3.org/2000/svg';
- function draw(tag,attrs,value){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(value!==undefined)e.textContent=value;svg.append(e);}
- const values=[opt,...a.history.flatMap(p=>[p.roundBest,p.best]).filter(v=>v!==null),...(a.bestCost===null?[]:[a.bestCost])];
- const lo=Math.min(...values),hi=Math.max(...values),span=Math.max(1,hi-lo);
- const X=r=>42+(r/a.settings.iterations)*268,Y=v=>10+(hi-v)/span*77;
- for(let i=0;i<3;i++){
-  const v=hi-i*span/2;draw('line',{x1:42,x2:310,y1:Y(v),y2:Y(v),stroke:'#e3ebed'});draw('text',{x:38,y:Y(v)+3,'text-anchor':'end','font-size':9,fill:'#62737f'},fmt(Math.round(v)));
- }
- draw('line',{x1:42,x2:310,y1:Y(opt),y2:Y(opt),stroke:'#82929b','stroke-dasharray':'4 3'});
- for(const [key,color] of [['roundBest','#a36c24'],['best','#13704a']]){
-  let path=[];
-  for(const p of a.history){
-   if(p[key]===null){if(path.length)draw('polyline',{points:path.join(' '),fill:'none',stroke:color,'stroke-width':1.8});path=[];continue;}
-   path.push(X(p.round)+','+Y(p[key]));
-   draw('circle',{cx:X(p.round),cy:Y(p[key]),r:2,fill:color});
-  }
-  if(path.length)draw('polyline',{points:path.join(' '),fill:'none',stroke:color,'stroke-width':1.8});
- }
- draw('text',{x:42,y:105,'text-anchor':'middle','font-size':9,fill:'#62737f'},'0');draw('text',{x:310,y:105,'text-anchor':'end','font-size':9,fill:'#62737f'},a.settings.iterations+'회');
-}
-
 function visibleNNCandidates(nn){
  const nearest=nn.candidates.slice(0,5);
  if(nn.chosen!==null&&!nearest.some(candidate=>candidate.id===nn.chosen)){
@@ -936,7 +746,7 @@ function startSweep(algorithm='sweep'){
 function restartSweep(){
  if(!sweep)return;
  stopSweepPlayback();
- if(acoMode()){sweep.frames=makeACOFrames({ants:Number($('acoAnts').value),iterations:Number($('acoIterations').value),alpha:Number($('acoAlpha').value),beta:Number($('acoBeta').value),rho:Number($('acoRho').value),local:$('acoLocal').checked});sweep.previousRay=null;}else if(nnMode()){sweep.frames=makeNNFrames();sweep.previousRay=null;}else if(savingsMode()){sweep.frames=makeSavingsFrames($('savingsTrace').value==='all');sweep.previousRay=null;}else{const {angle,clockwise,gap}=sweepSettings();sweep.frames=makeSweepFrames(angle,clockwise,gap);sweep.previousRay=angle;}
+ if(nnMode()){sweep.frames=makeNNFrames();sweep.previousRay=null;}else if(savingsMode()){sweep.frames=makeSavingsFrames($('savingsTrace').value==='all');sweep.previousRay=null;}else{const {angle,clockwise,gap}=sweepSettings();sweep.frames=makeSweepFrames(angle,clockwise,gap);sweep.previousRay=angle;}
  sweep.index=0;
  groups=cloneGroups(sweep.frames[0].groups);
  render();
@@ -973,11 +783,10 @@ function renderSweepControls(){
  button.textContent=sweep?.algorithm==='sweep'?'Sweep 종료':'Sweep 실습';button.setAttribute('aria-expanded',String(sweep?.algorithm==='sweep'));
  const savingsButton=$('savingsToggle');savingsButton.textContent=savingsMode()?'Savings 종료':'Savings 실습';savingsButton.setAttribute('aria-expanded',String(savingsMode()));
  const nnButton=$('nnToggle');nnButton.textContent=nnMode()?'NN 종료':'NN 실습';nnButton.setAttribute('aria-expanded',String(nnMode()));
- const acoButton=$('acoToggle');acoButton.textContent=acoMode()?'ACO 종료':'ACO 실습';acoButton.setAttribute('aria-expanded',String(acoMode()));$('acoDashboard').hidden=!acoMode();
  if(!sweep)return;
- $('acoOptions').hidden=!acoMode();$('acoExplanation').hidden=!acoMode();$('algorithmTitle').textContent=acoMode()?'Ant Colony Optimization':nnMode()?'Nearest Neighbor (NN)':savingsMode()?'Clarke–Wright Savings':'Sweep 알고리즘';$('sweepOptions').hidden=sweep.algorithm!=='sweep';$('savingsOptions').hidden=!savingsMode();$('nnOptions').hidden=!nnMode();$('sweepExplanation').hidden=sweep.algorithm!=='sweep';$('savingsExplanation').hidden=!savingsMode();$('nnExplanation').hidden=!nnMode();
+ $('algorithmTitle').textContent=nnMode()?'Nearest Neighbor (NN)':savingsMode()?'Clarke–Wright Savings':'Sweep 알고리즘';$('sweepOptions').hidden=sweep.algorithm!=='sweep';$('savingsOptions').hidden=!savingsMode();$('nnOptions').hidden=!nnMode();$('sweepExplanation').hidden=sweep.algorithm!=='sweep';$('savingsExplanation').hidden=!savingsMode();$('nnExplanation').hidden=!nnMode();
  const frame=sweep.frames[sweep.index],last=sweep.frames.length-1;
- const labels={'aco-start':'페로몬 초기화','aco-move':'개미의 확률적 선택','aco-sample':'개미 집단 탐색','aco-evaporate':'페로몬 증발','aco-deposit':'페로몬 보강','nn-start':'물류센터에서 출발','nn-check':'가까운 배송지 비교','nn-assign':'가장 가까운 배송지 이동','nn-return':'물류센터 복귀','nn-done':'NN 배정 완료','savings-start':'초기 왕복 경로','savings-check':'절약값 · 병합 검토','savings-merge':'병합 완료','savings-skip':'병합 제외','savings-done':'Savings 완료',start:'시작 각도 계산',consider:'배송지 검토',switch:'용량 부족 · 다음 차량 검토',new:'다음 차량',assign:'배정 완료',blocked:'배정 불가','sweep-done':'Sweep 완료','opt-start':'2-opt · 경로 개선 시작','opt-check':'2-opt · 간선 교체 검토','opt-improve':'2-opt · 개선 적용','opt-done':'2-opt · 차량별 개선 완료',finish:'결과'};
+ const labels={'nn-start':'물류센터에서 출발','nn-check':'가까운 배송지 비교','nn-assign':'가장 가까운 배송지 이동','nn-return':'물류센터 복귀','nn-done':'NN 배정 완료','savings-start':'초기 왕복 경로','savings-check':'절약값 · 병합 검토','savings-merge':'병합 완료','savings-skip':'병합 제외','savings-done':'Savings 완료',start:'시작 각도 계산',consider:'배송지 검토',switch:'용량 부족 · 다음 차량 검토',new:'다음 차량',assign:'배정 완료',blocked:'배정 불가','sweep-done':'Sweep 완료','opt-start':'2-opt · 경로 개선 시작','opt-check':'2-opt · 간선 교체 검토','opt-improve':'2-opt · 개선 적용','opt-done':'2-opt · 차량별 개선 완료',finish:'결과'};
  $('sweepProgress').textContent=sweep.index+' / '+last+' 단계';
  $('sweepProgressBar').style.width=(last?sweep.index/last*100:0)+'%';
  $('sweepPrev').disabled=sweep.index===0;
@@ -991,7 +800,6 @@ function renderSweepControls(){
  const heading=document.createElement('strong');heading.textContent=labels[frame.kind]+(frame.vehicle?' · 차량 '+frame.vehicle:'');
  const description=document.createElement('span');description.textContent=frame.description;
  stage.append(heading,description);
- if(frame.aco)renderACOStats(frame,stage);
  if(frame.nn){const info=document.createElement('span');info.className='sweep-capacity';const n=frame.nn;info.textContent='현재 위치 '+n.from+' · 남은 용량 '+fmt(n.remaining)+(n.chosen!==null?' · 선택 '+n.chosen+'번 · 거리 '+fmt(n.candidates.find(c=>c.id===n.chosen).distance):'');stage.append(info);
   if(n.candidates.length){const list=document.createElement('span');list.className='nn-candidate-list';list.textContent=visibleNNCandidates(n).map(c=>c.id+'번 '+fmt(c.distance)+(c.fits?'':' (용량 초과)')).join(' · ')+(n.candidates.length>5?' · 외 '+(n.candidates.length-5)+'개':'');stage.append(list);}
  }
@@ -1044,14 +852,10 @@ function drawSweepRay(svg,X,Y,el){
  }
 }
 
-function render(){closeContextMenu();const total=groups.slice(1).reduce((sum,r)=>sum+length(r),0),over=groups.slice(1).filter(r=>load(r)>cap).length,remaining=groups[0].length,valid=!remaining&&!over&&groups.slice(1).filter(r=>r.length).length<=vehicleCount&&!provisionalSavings();$('assignedCaption').textContent=provisionalSavings()?'경로에 포함':'할당 완료';$('assigned').textContent=(customers.length-remaining)+' / '+customers.length;$('distance').textContent=fmt(total);$('gap').textContent=valid?((total-opt)/opt*100).toFixed(1)+'%':'—';const status=$('status');status.className='notice'+(valid?' good':over?' bad':'');status.textContent=valid?'실행 가능 · '+(total===opt?'최적해 달성!':'모든 배송지 및 용량 충족'):('미할당 '+remaining+'개 · 용량 초과 '+over+'대');$('selection').textContent=selected?selected+'번 배송지 선택됨 · 수요 '+fmt(points[selected].demand)+' · 삽입할 + 위치를 선택하세요.':'배송지를 선택하거나 드래그한 다음 원하는 + 위치에 삽입하세요.';$('undo').disabled=editingLocked()||!history.length;$('reset').disabled=editingLocked();$('answer').disabled=!!sweep;$('sweepToggle').disabled=!!studentGroups;$('savingsToggle').disabled=!!studentGroups;$('nnToggle').disabled=!!studentGroups;$('acoToggle').disabled=!!studentGroups;renderSweepControls();renderVehicleSelector();renderRoutes();renderMap();if(studentGroups){status.textContent='정답 보기 · 전체 거리 '+fmt(opt)+' · 모든 제약 충족';$('selection').textContent='정답 보기 중입니다. 내 경로로 돌아가기를 누르면 이전 작업을 그대로 이어갈 수 있습니다.';document.querySelectorAll('#pool button,#routes button').forEach(b=>{b.disabled=true;b.draggable=false;});}if(sweep){if(provisionalSavings()){status.className='notice';status.textContent='임시 경로 '+groups.slice(1).filter(r=>r.length).length+'개 · 차량 '+vehicleCount+'대 제한';}else if(savingsMode()&&groups.slice(1).filter(r=>r.length).length>vehicleCount){status.className='notice bad';status.textContent='차량 수 초과 · '+groups.slice(1).filter(r=>r.length).length+'개 경로 / '+vehicleCount+'대';}$('selection').textContent=algorithmName()+' 단계별 실습 중입니다. 결과를 적용하면 직접 수정할 수 있습니다.';document.querySelectorAll('#pool button,#routes button').forEach(b=>{b.disabled=true;b.draggable=false;});}}
+function render(){closeContextMenu();const total=groups.slice(1).reduce((sum,r)=>sum+length(r),0),over=groups.slice(1).filter(r=>load(r)>cap).length,remaining=groups[0].length,valid=!remaining&&!over&&groups.slice(1).filter(r=>r.length).length<=vehicleCount&&!provisionalSavings();$('assignedCaption').textContent=provisionalSavings()?'경로에 포함':'할당 완료';$('assigned').textContent=(customers.length-remaining)+' / '+customers.length;$('distance').textContent=fmt(total);$('gap').textContent=valid?((total-opt)/opt*100).toFixed(1)+'%':'—';const status=$('status');status.className='notice'+(valid?' good':over?' bad':'');status.textContent=valid?'실행 가능 · '+(total===opt?'최적해 달성!':'모든 배송지 및 용량 충족'):('미할당 '+remaining+'개 · 용량 초과 '+over+'대');$('selection').textContent=selected?selected+'번 배송지 선택됨 · 수요 '+fmt(points[selected].demand)+' · 삽입할 + 위치를 선택하세요.':'배송지를 선택하거나 드래그한 다음 원하는 + 위치에 삽입하세요.';$('undo').disabled=editingLocked()||!history.length;$('reset').disabled=editingLocked();$('answer').disabled=!!sweep;$('sweepToggle').disabled=!!studentGroups;$('savingsToggle').disabled=!!studentGroups;renderSweepControls();renderVehicleSelector();renderRoutes();renderMap();if(studentGroups){status.textContent='정답 보기 · 전체 거리 '+fmt(opt)+' · 모든 제약 충족';$('selection').textContent='정답 보기 중입니다. 내 경로로 돌아가기를 누르면 이전 작업을 그대로 이어갈 수 있습니다.';document.querySelectorAll('#pool button,#routes button').forEach(b=>{b.disabled=true;b.draggable=false;});}if(sweep){if(provisionalSavings()){status.className='notice';status.textContent='임시 경로 '+groups.slice(1).filter(r=>r.length).length+'개 · 차량 '+vehicleCount+'대 제한';}else if(savingsMode()&&groups.slice(1).filter(r=>r.length).length>vehicleCount){status.className='notice bad';status.textContent='차량 수 초과 · '+groups.slice(1).filter(r=>r.length).length+'개 경로 / '+vehicleCount+'대';}$('selection').textContent=algorithmName()+' 단계별 실습 중입니다. 결과를 적용하면 직접 수정할 수 있습니다.';document.querySelectorAll('#pool button,#routes button').forEach(b=>{b.disabled=true;b.draggable=false;});}}
 $('sweepToggle').onclick=()=>sweep?.algorithm==='sweep'?closeSweep():startSweep('sweep');
 $('nnToggle').onclick=()=>nnMode()?closeSweep():startSweep('nn');
 $('nnRestart').onclick=restartSweep;
-$('acoToggle').onclick=()=>acoMode()?closeSweep():startSweep('aco');
-$('acoRestart').onclick=restartSweep;
-for(const id of ['acoAnts','acoIterations','acoAlpha','acoBeta','acoRho','acoLocal'])$(id).onchange=restartSweep;
-for(const id of ['acoTrails','acoBest'])$(id).onchange=renderMap;
 $('savingsToggle').onclick=()=>savingsMode()?closeSweep():startSweep('savings');
 $('sweepClose').onclick=()=>closeSweep();
 $('sweepApply').onclick=()=>{if(sweep&&sweep.index===sweep.frames.length-1&&!groups[0].length&&groups.slice(1).filter(r=>r.length).length<=vehicleCount)closeSweep(true);};
