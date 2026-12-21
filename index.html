@@ -17,15 +17,16 @@
 .route .insert-slot .slot-icon{font-size:15px;margin:0 7px;font-weight:600;line-height:1;flex-shrink:0}
 .route .insert-slot .slot-caption{display:none;font-size:11px;font-weight:700;white-space:nowrap;margin:0 7px}
 .route .insert-slot.ready{cursor:pointer;color:#176b8a;border:1px dashed #a6becb;background:#edf6f9}
-.route .insert-slot:not(:disabled):hover,.route .insert-slot:focus-visible,.route .insert-slot.drop-open{height:54px;background:#dcf2f6;border:2px dashed #16829c;color:#07657b;cursor:pointer}
-.route .insert-slot:not(:disabled):hover .slot-caption,.route .insert-slot:focus-visible .slot-caption,.route .insert-slot.drop-open .slot-caption{display:inline}
+.route .insert-slot.ready:hover,.route .insert-slot:focus-visible{background:#dcf2f6;border-color:#16829c;color:#07657b;cursor:pointer}
+.route .insert-slot.drop-open{height:54px;background:#dcf2f6;border:2px dashed #16829c;color:#07657b;cursor:move}
+.route .insert-slot.ready:hover .slot-caption,.route .insert-slot:focus-visible .slot-caption,.route .insert-slot.drop-open .slot-caption{display:inline}
 .route .insert-slot:disabled{opacity:1}
 .route .insert-slot.invalid{opacity:.45}
 .route .insert-slot.drop-open::before,.route .insert-slot.drop-open::after{background:#16829c}
 .route .slots.active{background:#eef8fa}
 .route .slots.empty .insert-slot{min-height:44px}
 .route .slots.empty .insert-slot .slot-caption{display:inline}
-.route .slots.empty .insert-slot:not(:disabled):hover,.route .slots.empty .insert-slot.drop-open{height:68px}
+.route .slots.empty .insert-slot.drop-open{height:68px}
 .route .route-stop .tile{transition:transform .18s ease,background .18s ease}
 .route .route-stop .tile:hover{background:#eaf4f8}
 @media(prefers-reduced-motion:reduce){.route .insert-slot,.route .route-stop .tile{transition:none}}
@@ -64,7 +65,7 @@ function clearDropHighlights(){
 }
 function setDrop(el,target,before=null){
  el.addEventListener('dragover',event=>{
-  if(studentGroups||dragged===null||dragged===before)return;
+  if(studentGroups||dragged===null||dragged===before){clearDropHighlights();return;}
   event.preventDefault();event.stopPropagation();
   event.dataTransfer.dropEffect='move';
   document.querySelectorAll('.drop-open,.active').forEach(other=>{if(other!==el)other.classList.remove('drop-open','active');});
