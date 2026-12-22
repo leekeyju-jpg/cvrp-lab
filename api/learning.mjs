@@ -27,10 +27,14 @@ function session(req,cookie,role){
   return value.role===role&&value.exp>Date.now()?value:null;
  }catch{return null;}
 }
+export function authenticatedStudentId(req){
+ const auth=session(req,studentCookie,studentRole);
+ return auth&&UUID.test(auth.id||'')?auth.id:null;
+}
 function setCookie(res,name,value,age){
  res.setHeader('Set-Cookie',name+'='+value+'; Max-Age='+age+'; Path=/; HttpOnly; Secure; SameSite=Strict');
 }
-async function db(path,method='GET',body){
+export async function db(path,method='GET',body){
  const response=await fetch(process.env.CVRP_DB_URL+'/rest/v1/'+path,{method,headers:{
   apikey:process.env.CVRP_DB_PUBLISHABLE_KEY,'x-cvrp-server-key':process.env.CVRP_DB_SERVER_KEY,
   'Content-Type':'application/json',Prefer:'return=representation'
