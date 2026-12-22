@@ -22,7 +22,7 @@ export default async function handler(req, res) {
   }
   try {
     const routes = JSON.parse(solutions);
-    const problemKeys = {"problem-1":"E-n22-k4","problem-2":"P-n19-k2","problem-3":"E-n23-k3","problem-4":"A-n32-k5","problem-5":"E-n33-k4","problem-6":"B-n44-k7","problem-7":"P-n45-k5","problem-8":"A-n46-k7","problem-9":"A-n48-k7","problem-10":"B-n50-k7"};
+    const problemKeys = {"problem-1":"P-n19-k2","problem-2":"E-n22-k4","problem-3":"E-n23-k3","problem-4":"A-n32-k5","problem-5":"E-n33-k4","problem-6":"B-n44-k7","problem-7":"P-n45-k5","problem-8":"A-n46-k7","problem-9":"A-n48-k7","problem-10":"B-n50-k7"};
     const key = Object.hasOwn(problemKeys, problem) ? problemKeys[problem] : problem;
     if (!Object.hasOwn(routes, key)) {
       return res.status(404).json({ error: 'Unknown problem' });
